@@ -1,9 +1,15 @@
 import React from 'react';
-import { Briefcase, Users, Clock, TrendingUp } from 'lucide-react';
+import { Briefcase, Users, Clock, TrendingUp, Calendar, Brain, BarChart3 } from 'lucide-react';
 import { Card } from '@shared/components/Card';
 import { Button } from '@shared/components/Button';
+import { useButtonActions } from '@/features/shared/utils/buttonActions';
+import { useNavigate } from 'react-router-dom';
 
 export const JobCreatorDashboard: React.FC = () => {
+  
+  const navigate = useNavigate();
+  const { handleQuickAction } = useButtonActions();
+
   const stats = [
     {
       title: 'Active Job Posts',
@@ -49,7 +55,11 @@ export const JobCreatorDashboard: React.FC = () => {
           <h1 className="text-3xl font-bold text-gray-900">Recruiter Dashboard</h1>
           <p className="text-gray-600">Manage your hiring pipeline efficiently.</p>
         </div>
-        <Button>+ Create New Job</Button>
+        <Button
+          onClick={() => navigate('/job-creator/jobs')}
+        >
+          + Create New Job
+        </Button>
       </div>
 
       {/* Stats Grid */}
@@ -84,16 +94,39 @@ export const JobCreatorDashboard: React.FC = () => {
         <Card>
           <h2 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h2>
           <div className="space-y-3">
-            <Button variant="outline" className="w-full justify-start">
+            <Button 
+              variant="outline" 
+              className="w-full justify-start"
+              onClick={() => navigate('/job-creator/applicants')}
+            >
+              <Users className="w-4 h-4 mr-2" />
               Review New Applicants
             </Button>
-            <Button variant="outline" className="w-full justify-start">
+
+            <Button 
+              variant="outline" 
+              className="w-full justify-start"
+              onClick={() => handleQuickAction('schedule-interviews')}
+            >
+              <Calendar className="w-4 h-4 mr-2" />
               Schedule Interviews
             </Button>
-            <Button variant="outline" className="w-full justify-start">
+
+            <Button 
+              variant="outline" 
+              className="w-full justify-start"
+              onClick={() => handleQuickAction('run-ai-analysis')}
+            >
+              <Brain className="w-4 h-4 mr-2" />
               Run AI Analysis
             </Button>
-            <Button variant="outline" className="w-full justify-start">
+
+            <Button 
+              variant="outline" 
+              className="w-full justify-start"
+              onClick={() => handleQuickAction('generate-reports')}
+            >
+              <BarChart3 className="w-4 h-4 mr-2" />
               Generate Reports
             </Button>
           </div>

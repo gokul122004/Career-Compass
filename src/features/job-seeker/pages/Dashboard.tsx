@@ -1,9 +1,14 @@
 import React from 'react';
-import { TrendingUp, Users, Target, Award } from 'lucide-react';
+import { TrendingUp, Users, Target, Award, Upload, Brain, FileText, BarChart3 } from 'lucide-react';
 import { Card } from '@shared/components/Card';
 import { Button } from '@shared/components/Button';
+import { useButtonActions } from '@/features/shared/utils/buttonActions';
+import { useNavigate } from 'react-router-dom';
 
 export const JobSeekerDashboard: React.FC = () => {
+  const { handleQuickAction } = useButtonActions();
+  const navigate = useNavigate();
+
   const stats = [
     {
       title: 'Total Applications',
@@ -49,7 +54,11 @@ export const JobSeekerDashboard: React.FC = () => {
           <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
           <p className="text-gray-600">Welcome back! Here's your job search overview.</p>
         </div>
-        <Button>+ Add New Job</Button>
+        <Button
+          onClick={() => navigate('/job-seeker/jobs')}
+        >
+          + Add New Job
+        </Button>
       </div>
 
       {/* Stats Grid */}
@@ -82,16 +91,39 @@ export const JobSeekerDashboard: React.FC = () => {
         <Card>
           <h2 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h2>
           <div className="space-y-3">
-            <Button variant="outline" className="w-full justify-start">
+            <Button 
+              variant="outline" 
+              className="w-full justify-start"
+              onClick={() => navigate('/job-seeker/resumes')}
+            >
+              <Upload className="w-4 h-4 mr-2" />
               Upload Resume
             </Button>
-            <Button variant="outline" className="w-full justify-start">
+
+            <Button 
+              variant="outline" 
+              className="w-full justify-start"
+              onClick={() => handleQuickAction('analyze-jd')}
+            >
+              <FileText className="w-4 h-4 mr-2" />
               Analyze Job Description
             </Button>
-            <Button variant="outline" className="w-full justify-start">
+
+            <Button 
+              variant="outline" 
+              className="w-full justify-start"
+              onClick={() => navigate('/job-seeker/quiz')}
+            >
+              <Brain className="w-4 h-4 mr-2" />
               Take Skills Quiz
             </Button>
-            <Button variant="outline" className="w-full justify-start">
+
+            <Button 
+              variant="outline" 
+              className="w-full justify-start"
+              onClick={() => handleQuickAction('generate-report')}
+            >
+              <BarChart3 className="w-4 h-4 mr-2" />
               Generate Resume Report
             </Button>
           </div>
