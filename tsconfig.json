@@ -24,6 +24,6 @@
       "@assets/*": ["./src/assets/*"]
     }
   },
-  "include": ["src"],
+  "include": ["src", "career-compass-backend/src/services", "career-compass-backend/src/routes", "career-compass-backend/src/models", "career-compass-backend/src/middleware", "career-compass-backend/src/controllers"],
   "references": []
 }
